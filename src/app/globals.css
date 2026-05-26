@@ -1,26 +1,33 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  OUTSIDE @layer — these rules beat ALL Tailwind utilities and any dark-mode
+  variable override. The original template had an unlayered body rule with a
+  dark-mode media query that turned the background black. This replaces it
+  with a fixed light palette.
+*/
+html,
+body {
+  min-height: 100%;
+  background: linear-gradient(135deg, #d1fae5 0%, #f0fdf4 45%, #dbeafe 100%);
+  background-attachment: fixed;
+  color: #1e293b;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  input,
+  select,
+  textarea {
+    color: #111827;
+    background-color: #ffffff;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes modal-fade-in {
+  from { opacity: 0; transform: scale(0.95) translateY(8px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);   }
+}
+
+.animate-modal {
+  animation: modal-fade-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
